@@ -10,10 +10,12 @@ import Profil from "./pages/Profil";
 import Groupes from "./pages/Groupes";
 import Chaines from "./pages/Chaines";
 import Notifications from "./pages/Notifications";
+import Messagerie from "./pages/Messagerie";
 
 export default function App() {
   return (
     <Routes>
+      <Route path="/messagerie" element={<Messagerie />} />
       <Route element={<MainLayout />}>
         <Route path="/" element={<Accueil />} />
         <Route path="/visionner" element={<Visionner />} />

@@ -8,6 +8,7 @@ import {
   Users,
   Bell,
   Radio,
+  MessageCircle,
 } from "lucide-react";
 
 const navigationItems = [
@@ -35,6 +36,11 @@ const navigationItems = [
     label: "Chaînes",
     path: "/chaines",
     icon: Radio,
+  },
+  {
+    label: "Messagerie",
+    path: "/messagerie",
+    icon: MessageCircle,
   },
   {
     label: "Notifications",
