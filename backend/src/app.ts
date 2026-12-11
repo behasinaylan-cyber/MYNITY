@@ -1,4 +1,6 @@
 
+import cookieParser from "cookie-parser";
+import authRoutes from "./routes/auth.routes";
 import express from "express";
 import helmet from "helmet";
 import cors from "cors";
@@ -24,8 +26,10 @@ app.use(
 
 // Autorise les requêtes JSON
 app.use(express.json({ limit: "1mb" }));
+app.use(cookieParser());
 
 // Route de vérification
 app.use("/api/health", healthRoutes);
+app.use("/api/auth", authRoutes);
 
 export default app;

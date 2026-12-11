@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 
 import MainLayout from "./components/navigation/MainLayout";
 
+import Inscription from "./pages/Inscription";
 import Accueil from "./pages/Accueil";
 import Visionner from "./pages/Visionner";
 import Creation from "./pages/Creation";
@@ -15,6 +16,7 @@ import Messagerie from "./pages/Messagerie";
 export default function App() {
   return (
     <Routes>
+      <Route path="/inscription" element={<Inscription />} />
       <Route path="/messagerie" element={<Messagerie />} />
       <Route element={<MainLayout />}>
         <Route path="/" element={<Accueil />} />

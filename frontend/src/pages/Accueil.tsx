@@ -1,7 +1,20 @@
+
+import { useEffect, useState } from "react";
 import { ArrowRight, FolderPlus, Users, Compass } from "lucide-react";
 import { Link } from "react-router-dom";
+import { checkApiConnection } from "../services/api";
+
+type ApiStatus = "loading" | "connected" | "error";
 
 export default function Accueil() {
+  const [apiStatus, setApiStatus] = useState<ApiStatus>("loading");
+
+  useEffect(() => {
+    checkApiConnection()
+      .then(() => setApiStatus("connected"))
+      .catch(() => setApiStatus("error"));
+  }, []);
+
   return (
     <div className="page-container">
       <section className="welcome-section">
@@ -107,6 +120,26 @@ export default function Accueil() {
             Les fondations de la plateforme sont en cours de développement.
             Les fonctionnalités seront ajoutées progressivement.
           </p>
+        </div>
+      </section>
+
+      <section className="notice-panel">
+        <div className="notice-indicator" />
+
+        <div>
+          <h3>Connexion au serveur</h3>
+
+          {apiStatus === "loading" && (
+            <p>Vérification de la connexion...</p>
+          )}
+
+          {apiStatus === "connected" && (
+            <p>Serveur MYNITY connecté avec succès !</p>
+          )}
+
+          {apiStatus === "error" && (
+            <p>Impossible de joindre le serveur MYNITY.</p>
+          )}
         </div>
       </section>
     </div>

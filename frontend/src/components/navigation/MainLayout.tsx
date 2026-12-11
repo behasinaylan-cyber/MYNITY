@@ -5,6 +5,7 @@ import {
   Compass,
   PlusSquare,
   UserRound,
+  UserPlus,
   Users,
   Bell,
   Radio,
@@ -47,6 +48,11 @@ const navigationItems = [
     path: "/notifications",
     icon: Bell,
   },
+  {
+  label: "Créer un compte",
+  path: "/inscription",
+  icon: UserPlus,
+},
   {
     label: "Mon compte",
     path: "/profil",
